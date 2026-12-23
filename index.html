@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixora - Photo Editor</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f1a;color:white;text-align:center;padding:20px}
+h1{font-size:42px;background:linear-gradient(45deg,#ff00cc,#3333ff);-webkit-background-clip:text;color:transparent}
+p{color:#aaa;margin:10px 0 20px}
+.box{background:#1a1a2e;padding:20px;border-radius:20px;max-width:500px;margin:auto}
+img{width:100%;border-radius:15px;margin:15px 0;display:none}
+button{background:linear-gradient(45deg,#ff00cc,#3333ff);color:white;border:none;padding:12px 20px;border-radius:25px;margin:5px;font-size:15px}
+input[type=file]{margin:15px 0;color:white}
+label{display:block;text-align:left;margin-top:15px;color:#ccc}
+input[type=range]{width:100%}
+</style>
+</head>
+<body>
+<h1>Pixora</h1>
+<p>Edit your photos in seconds ✨</p>
+<div class="box">
+<input type="file" id="upload" accept="image/*">
+<img id="photo">
+<div id="controls" style="display:none">
+<label>Brightness</label>
+<input type="range" id="bright" min="50" max="200" value="100">
+<label>Contrast</label>
+<input type="range" id="contrast" min="50" max="200" value="100">
+<label>Saturation</label>
+<input type="range" id="sat" min="0" max="300" value="100">
+<br><br>
+<button onclick="filter('grayscale(100%)')">B&W</button>
+<button onclick="filter('sepia(100%)')">Sepia</button>
+<button onclick="filter('none')">Normal</button>
+</div>
+</div>
+<script>
+let img=document.getElementById('photo');
+document.getElementById('upload').onchange=e=>{
+img.src=URL.createObjectURL(e.target.files[0]);
+img.style.display='block';
+document.getElementById('controls').style.display='block';
+}
+function update(){
+let b=document.getElementById('bright').value;
+let c=document.getElementById('contrast').value;
+let s=document.getElementById('sat').value;
+img.style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+}
+document.querySelectorAll('input[type=range]').forEach(i=>i.oninput=update);
+function filter(f){img.style.filter=f}
+</script>
+</body>
+</html>
